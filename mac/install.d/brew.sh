@@ -50,7 +50,7 @@ if [[ ! -r ${BREWFILE} ]]; then
 fi
 run brew bundle --file=${BREWFILE}
 # ... and then a manual upgrade just to be sure
-run brew upgrade
+run brew upgrade --yes
 # Cleanup temporary brew files
 run brew cleanup
 

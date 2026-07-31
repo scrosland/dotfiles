@@ -100,6 +100,7 @@ _sc_prompt_command() {
         printf -v level "%.*s" ${count} '\$\$\$\$\$\$\$\$\$'
     fi
     local options="$(__git_ps1)" # e.g. git branch
+    options="${options}${ABDUCO_SESSION:+{${ABDUCO_SESSION}\}}"
     local prompt="$(_sc_prompt_string)"
     printf -v PS1 "${prompt}${options}${level}\$ "
 

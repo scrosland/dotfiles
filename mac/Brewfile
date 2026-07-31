@@ -1,6 +1,5 @@
 # vim: set filetype=ruby :
 
-brew "abduco"
 brew "bash"
 brew "bash-completion@2"
 brew "black"

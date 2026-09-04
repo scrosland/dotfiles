@@ -5,8 +5,7 @@
 #DEBUG=true
 DEBUG=${DEBUG:-false}
 
-maybe()
-{
+maybe() {
     if ${DEBUG}; then
         printf "# "
         printf "'%s' " "$@"
@@ -16,15 +15,13 @@ maybe()
     "$@"
 }
 
-wait_for_user()
-{
+wait_for_user() {
     echo "$@"
     printf "Press return."
     read _dummy
 }
 
-do_chmod()
-{
+do_chmod() {
     _dst="$1"
     shift
     if [ -n "$*" ]; then
@@ -34,8 +31,7 @@ do_chmod()
     fi
 }
 
-install_file()
-{
+install_file() {
     _src="$1"
     shift
     _dst="$1"
@@ -81,11 +77,11 @@ done
 maybe sed -i.bootstrap -e "s!%HOME%!${HOME}!g" ${HOME}/.inputrc
 
 mkdir -p "${HOME}/.config"
-cd "${HOME}/dotfiles/config"
+pushd "${HOME}/dotfiles/config"
 for cf in *; do
     maybe ln -sf "${HOME}/dotfiles/config/${cf}" "${HOME}/.config/${cf}"
 done
-cd "${HOME}"
+popd
 
 # dotfiles/environment requires ~/bin to fix up degenerate macOS paths
 mkdir -p "${HOME}"/bin

@@ -49,8 +49,8 @@ if [[ ! -r ${BREWFILE} ]]; then
     exit 1
 fi
 run brew bundle --file=${BREWFILE}
-# ... and then a manual upgrade just to be sure
-run brew upgrade --yes
+# ... and then a manual upgrade just to be sure, formulae only to avoid the work-only casks
+run brew upgrade --formulae --yes
 # Cleanup temporary brew files
 run brew cleanup
 

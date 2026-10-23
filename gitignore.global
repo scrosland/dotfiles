@@ -59,3 +59,5 @@ generated/
 [._]sw[a-p]
 Session.vim
 tags
+
+**/.claude/settings.local.json

@@ -41,6 +41,9 @@ for tap in homebrew/core homebrew/cask; do
 done
 
 opython=$(brew info python3 | grep libexec || true)
+echo ""
+echo "# Saving current python3 version"
+echo "ref: ${opython}"
 
 # Install and upgrade packages using bundle ...
 BREWFILE="$HOME/dotfiles/mac/Brewfile"
@@ -48,11 +51,13 @@ if [[ ! -r ${BREWFILE} ]]; then
     echo "Cannot find the brewfile, '${BREWFILE}'" >&2
     exit 1
 fi
-run brew bundle --file=${BREWFILE}
-# ... and then a manual upgrade just to be sure, formulae only to avoid the work-only casks
+run brew bundle install --file=${BREWFILE}
+# ... and then a manual upgrade to catch transient dependencies, formulae only to avoid the work-only casks
 run brew upgrade --formulae --yes
-# Cleanup temporary brew files
+# Cleanup temporary brew files ...
 run brew cleanup
+# ... and then bundle cleanup to remove anything I have removed from the Brewfile
+run brew bundle cleanup --file=${BREWFILE} --no-cask
 
 echo ""
 echo "# Checking python3 version"

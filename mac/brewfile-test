@@ -10,5 +10,9 @@ def cask(name)
   puts("cask #{name}")
 end
 
+def tap(name)
+  puts("tap #{name}")
+end
+
 brewfile = File.join(File.dirname(__FILE__), "Brewfile")
 load brewfile

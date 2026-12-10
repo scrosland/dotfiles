@@ -9,5 +9,5 @@
 # it changes the file. After editing the file by hand, run "rex terminfo setup"
 # to copy it again. Outside a Rex terminal this block does nothing.
 
-Match host !fulton.dev.bluearc.com,* exec "/bin/sh -c '[ x$TERM = xxterm-rex ]'"
+Match host !fulton.dev.bluearc.com,!scr-trixie,!172.27.226.16,* exec "/bin/sh -c '[ x$TERM = xxterm-rex ]'"
     SetEnv TERM=xterm-256color

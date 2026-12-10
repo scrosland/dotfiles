@@ -1,1 +1,5 @@
 .DS_Store
+
+# Ignore the rex terminfo guard and ssh_config extension; these are local to a client
+config/rex/ssh_config
+config/rex/terminfo-hosts

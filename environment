@@ -124,6 +124,8 @@ fi
 add_to_path_var PATH "/opt/homebrew/opt/ruby/bin"
 add_to_path_var PATH "/opt/homebrew/bin"
 add_to_path_var PATH "${GHOSTTY_BIN_DIR}"
+add_to_path_var PATH "${REX_BIN_DIR}"
+add_to_path_var PATH "${HOME}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
 add_to_path_var PATH "/Applications/SCM.app/Contents/Resources/scm/bin"
 add_to_path_var PATH "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 add_to_path_var PATH "${HOME}/Applications/SCM.app/Contents/Resources/scm/bin"

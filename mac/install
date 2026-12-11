@@ -1,11 +1,24 @@
 #!/bin/bash -e
 
+# OSC 7501 status for terminals which can show it, e.g. Ghostty and Rex
+# $1 - status - blocked, working, idle, done, error
+# $2 - message - string
+# "kind=permission" is ignored unless state == blocked.
+status() {
+    printf '\e]7501;state=%s:app=install:kind=permission:msg=%s\e\\' "$1" "$(printf '%s' "$2" | base64 | tr -d '\n')"
+}
+
+trap '{ status done "install finished" }' EXIT
+
 stage() {
     local stage="$1"
-    echo "# Setting up $1..."
+    msg="Setting up $1..."
+    status working "${msg}"
+    echo "# ${msg}"
     install.d/${stage}.sh
 
     printf '\nPress Return to continue with next stage.'
+    status blocked "ready for next stage"
     read -p' '
     # erase line:
     #   \e[1A ANSI CSI cursor up (to previous line - the press return prompt)

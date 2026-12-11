@@ -46,7 +46,7 @@ cask "font-input"
 
 # https://github.com/narugit/smctemp
 tap "narugit/tap"
-brew "narugit/tap/smctemp"
+brew "narugit/tap/smctemp", trusted: true
 
 RestrictedItems = {
   # https://github.com/jordanbaird/Ice

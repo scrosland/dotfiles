@@ -8,7 +8,7 @@ status() {
     printf '\e]7501;state=%s:app=install:kind=permission:msg=%s\e\\' "$1" "$(printf '%s' "$2" | base64 | tr -d '\n')"
 }
 
-trap '{ status done "install finished" }' EXIT
+trap 'status done "install finished"' EXIT
 
 stage() {
     local stage="$1"

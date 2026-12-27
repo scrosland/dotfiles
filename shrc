@@ -13,8 +13,7 @@ esac
 # Must be an interactive shell
 #
 
-_sc_seen_profile()
-{
+_sc_seen_profile() {
     if [ -n "$BASH_VERSION" ]; then
         echo "${BASH_SOURCE[@]}" | grep -s -q "$HOME/.profile"
         return $?
@@ -22,8 +21,7 @@ _sc_seen_profile()
     return 0
 }
 
-_sc_is_login_shell()
-{
+_sc_is_login_shell() {
     bshell=$(basename "${SHELL}")
     cmd=$(ps -o comm= -p $$)
     arg=$(echo "${cmd}" | egrep -w -- "-l|--login")
@@ -73,7 +71,8 @@ if [ "$TERM" = "xterm" ]; then
     unset info
 fi
 
-if [ "$TERM" = "xterm-ghostty" -o "$TERM" = "ghostty" ]; then
+if [ "$TERM" = "xterm-ghostty" -o "$TERM" = "ghostty" -o \
+    "$TERM" = "xterm-rex" -o "$TERM" = "rex" ]; then
     if [ -z "$COLORTERM" ]; then
         COLORTERM=truecolor
         export COLORTERM
